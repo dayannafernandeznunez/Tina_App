@@ -37,10 +37,15 @@ VarianteProducto _var(
 );
 
 class _Catalogo implements CatalogoRepositorio {
-  _Catalogo({this.colecciones = true, this.baseActivo = true});
+  _Catalogo({
+    this.colecciones = true,
+    this.baseActivo = true,
+    this.charmsVisibles = true,
+  });
 
   final bool colecciones;
   final bool baseActivo;
+  final bool charmsVisibles;
 
   @override
   Future<Catalogo> cargar() async => Catalogo(
@@ -56,7 +61,7 @@ class _Catalogo implements CatalogoRepositorio {
       _prod(3, 2, 'Collar tropical', 58000),
       _prod(4, 2, 'Collar oculto', 30000, coleccion: colecciones ? 11 : null),
       _prod(5, 3, 'Collar Charm Bar', 60000, activo: baseActivo),
-      _prod(6, 4, 'Charm Corazón', 12000),
+      _prod(6, 4, 'Charm Corazón', 12000, activo: charmsVisibles),
     ],
     variantes: [
       _var(1, 1, 'Naranja'),
@@ -280,6 +285,26 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(_llave('producto-5'), findsNothing);
+    });
+  });
+
+  group('Categorías vacías', () {
+    testWidgets('una categoría sin productos visibles no se ofrece', (
+      tester,
+    ) async {
+      await _abrir(tester, catalogo: _Catalogo(charmsVisibles: false));
+
+      expect(_llave('chip-Charms'), findsNothing);
+      expect(_llave('mosaico-Charms'), findsNothing);
+      expect(_llave('chip-Aretes'), findsOneWidget);
+    });
+
+    testWidgets('el Charm Bar siempre se ofrece: abre el armador', (
+      tester,
+    ) async {
+      await _abrir(tester, catalogo: _Catalogo(charmsVisibles: false));
+
+      expect(_llave('chip-Charm Bar'), findsOneWidget);
     });
   });
 

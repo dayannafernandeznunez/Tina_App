@@ -269,8 +269,18 @@ class _TinaScreenState extends State<TinaScreen> {
     costoEnvio: Calculos.costoEnvio(_metodoEfectivo),
   );
 
+  /// Las categorías que la tienda muestra: las que tienen algún producto
+  /// visible y el Charm Bar (que abre el armador de collares). Una categoría
+  /// vacía no se ofrece a las clientas.
+  List<Categoria> get _categoriasVisibles => [
+    for (final c in _categorias)
+      if (c.nombre == CharmBar.categoriaBase ||
+          _productos.any((p) => p.idCategoria == c.idCategoria && p.activo))
+        c,
+  ];
+
   List<String> get _nombresCategorias => [
-    for (final c in _categorias) c.nombre,
+    for (final c in _categoriasVisibles) c.nombre,
   ];
 
   /// Las colecciones que se ven en la tienda, con su foto (o la de uno de sus
@@ -348,7 +358,7 @@ class _TinaScreenState extends State<TinaScreen> {
   List<ItemCategoria> get _itemsCategorias {
     final vistas = _vistas();
     return [
-      for (final c in _categorias)
+      for (final c in _categoriasVisibles)
         ItemCategoria(
           nombre: c.nombre,
           foto: vistas
