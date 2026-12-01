@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import '../theme/tina_tema.dart';
 import '../utils/adaptable.dart';
 import 'estrella_tina.dart';
-import 'tina_fondo_marca.dart';
+import 'tina_marco.dart';
 
-/// Intro animada de Tina: las letras se escriben una por una con un lápiz que
-/// las traza y luego se desvanece; la estrella de la ı aparece con un rebote,
-/// después entra el eslogan y al final toda la intro sale suavemente. Se
-/// puede saltar con un toque o un clic.
+/// Intro animada de Tina, con el estilo de la tienda: fondo blanco, franjas con
+/// el degradado arriba y abajo y una cúpula de color que sube desde abajo. Las
+/// letras naranjas se escriben una por una con un lápiz que las traza; la
+/// estrella roja de la ı aparece con un rebote, después entra el eslogan en
+/// cursiva rosada y al final toda la intro sale suavemente. Se puede saltar con
+/// un toque o un clic.
 ///
 /// Solo maneja su propia animación. Quien la usa decide cuándo mostrarla y se
 /// entera con [onTerminar] (al acabar o al saltarla).
@@ -79,7 +81,7 @@ class _TinaIntroState extends State<TinaIntro>
     final estilo = TinaTipografia.estilo(
       tamano: tamano,
       peso: FontWeight.w800,
-      color: TinaColores.blanco,
+      color: TinaColores.naranja,
       espaciado: -tamano * 0.015,
       altura: 1,
     );
@@ -113,64 +115,104 @@ class _TinaIntroState extends State<TinaIntro>
                 _tramo(t, 0.62, 0.80),
               );
               final eslogan = _tramo(t, 0.72, 0.90);
+              // La cúpula sube desde abajo al empezar.
+              final cupula = _tramo(t, 0.0, 0.35, Curves.easeOutCubic);
 
               return Opacity(
                 opacity: salida,
                 child: Material(
-                  color: TinaColores.naranja,
-                  child: TinaFondoMarca(
-                    radio: 0,
-                    variante: VarianteFondo.completo,
-                    child: Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              for (var i = 0; i < _letras.length; i++)
-                                _Letra(
-                                  llave: ValueKey('intro-letra-$i'),
-                                  letra: _letras[i],
-                                  estilo: estilo,
-                                  progreso: progresos[i],
-                                  lapiz: lapizVisible,
-                                  tamano: tamano,
-                                  estrella: i == 1 ? estrella : null,
-                                ),
-                            ],
-                          ),
-                          SizedBox(height: tamano * 0.18),
-                          Opacity(
-                            opacity: _tramo(t, 0.72, 0.78),
-                            child: Transform.translate(
-                              offset: Offset(
-                                0,
-                                (1 - Curves.elasticOut.transform(eslogan)) * 34,
-                              ),
-                              child: Text(
-                                'Tan latinas como tú',
-                                style: TinaTipografia.serif(
-                                  tamano: tamano * 0.3,
-                                  color: TinaColores.blanco,
+                  color: TinaColores.blanco,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        child: LayoutBuilder(
+                          builder: (context, restricciones) {
+                            final ancho = restricciones.maxWidth;
+                            final alto =
+                                MediaQuery.sizeOf(context).height *
+                                0.22 *
+                                cupula;
+                            return Container(
+                              key: const ValueKey('intro-cupula'),
+                              height: alto,
+                              decoration: BoxDecoration(
+                                gradient: TinaDegradado.horizontal,
+                                borderRadius: BorderRadius.vertical(
+                                  top: Radius.elliptical(
+                                    ancho / 2,
+                                    (alto * 0.6).clamp(
+                                      0,
+                                      (ancho * 0.15).clamp(0, 110),
+                                    ),
+                                  ),
                                 ),
                               ),
-                            ),
-                          ),
-                          SizedBox(height: tamano * 0.5),
-                          Opacity(
-                            opacity: _tramo(t, 0.2, 0.3) * 0.7,
-                            child: Text(
-                              'Toca para saltar',
-                              style: TinaTipografia.estilo(
-                                tamano: 13,
-                                color: Colors.white70,
-                              ),
-                            ),
-                          ),
-                        ],
+                            );
+                          },
+                        ),
                       ),
-                    ),
+                      const Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 0,
+                        child: TinaFranja(),
+                      ),
+                      Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                for (var i = 0; i < _letras.length; i++)
+                                  _Letra(
+                                    llave: ValueKey('intro-letra-$i'),
+                                    letra: _letras[i],
+                                    estilo: estilo,
+                                    progreso: progresos[i],
+                                    lapiz: lapizVisible,
+                                    tamano: tamano,
+                                    estrella: i == 1 ? estrella : null,
+                                  ),
+                              ],
+                            ),
+                            SizedBox(height: tamano * 0.18),
+                            Opacity(
+                              opacity: _tramo(t, 0.72, 0.78),
+                              child: Transform.translate(
+                                offset: Offset(
+                                  0,
+                                  (1 - Curves.elasticOut.transform(eslogan)) *
+                                      34,
+                                ),
+                                child: Text(
+                                  'Tan latinas como tú',
+                                  style: TinaTipografia.serif(
+                                    tamano: tamano * 0.32,
+                                    color: TinaColores.rosa,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            SizedBox(height: tamano * 0.5),
+                            Opacity(
+                              opacity: _tramo(t, 0.2, 0.3) * 0.7,
+                              child: Text(
+                                'Toca para saltar',
+                                style: TinaTipografia.estilo(
+                                  tamano: 13,
+                                  color: TinaColores.marron,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               );
@@ -248,7 +290,7 @@ class _Letra extends StatelessWidget {
                   scale: estrella,
                   child: EstrellaTina(
                     tamano: tamano * 0.3,
-                    color: TinaColores.blanco,
+                    color: TinaColores.rojo,
                   ),
                 ),
               ),
