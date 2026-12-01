@@ -1,11 +1,11 @@
 {
-    "name": "tina_app",
-    "short_name": "tina_app",
+    "name": "Tina · Tan latinas como tú",
+    "short_name": "Tina",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFF8EF",
+    "theme_color": "#FF6A00",
+    "description": "Accesorios hechos a mano, uno por uno, tan latinas como tú. Envíos a todo Colombia.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
@@ -31,5 +31,6 @@
             "type": "image/png",
             "purpose": "maskable"
         }
-    ]
+    ],
+    "lang": "es"
 }
