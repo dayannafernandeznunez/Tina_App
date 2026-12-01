@@ -4,9 +4,11 @@ import '../theme/tina_tema.dart';
 import 'tina_circulos_categorias.dart';
 import 'tina_hover.dart';
 import 'tina_imagen_red.dart';
+import 'tina_marco.dart';
 
-/// Las categorías como fotos grandes, con su nombre encima y "Ver aquí →".
-/// Se deslizan de lado cuando no caben.
+/// Las categorías (o colecciones) como fotos grandes dentro del borde de Tina,
+/// con su nombre encima y "Ver aquí →". Sobre la foto solo va una sombra muy
+/// suave abajo, para que el nombre se lea sin taparle los colores.
 class TinaMosaicoCategorias extends StatelessWidget {
   const TinaMosaicoCategorias({
     super.key,
@@ -66,42 +68,30 @@ class _Baldosa extends StatelessWidget {
           onTap: onTap,
           child: AspectRatio(
             aspectRatio: 0.78,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(24),
+            child: TinaMarco(
+              radio: 26,
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: RadialGradient(
-                        center: Alignment(-0.4, -0.5),
-                        radius: 1.2,
-                        colors: [
-                          Color(0xFFFFB347),
-                          TinaColores.naranja,
-                          TinaColores.rosa,
-                        ],
-                        stops: [0, 0.55, 1],
-                      ),
-                    ),
-                  ),
-                  if (item.foto != null)
+                  if (item.foto != null) ...[
                     AnimatedScale(
                       scale: encima ? 1.05 : 1,
                       duration: const Duration(milliseconds: 260),
                       child: TinaImagenRed(url: item.foto!, radio: 0),
                     ),
-                  // Velo oscuro abajo para que el texto se lea sobre la foto.
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [Color(0x00000000), Color(0xAA2A1608)],
-                        stops: [0.5, 1],
+                    // Sombra muy suave abajo, solo para que el nombre se lea.
+                    const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0x00000000), Color(0x55000000)],
+                          stops: [0.62, 1],
+                        ),
                       ),
                     ),
-                  ),
+                  ] else
+                    const TinaFotoVacia(conTexto: false),
                   Positioned(
                     left: 16,
                     right: 16,
@@ -115,7 +105,9 @@ class _Baldosa extends StatelessWidget {
                           style: TinaTipografia.estilo(
                             tamano: 20,
                             peso: FontWeight.w800,
-                            color: TinaColores.blanco,
+                            color: item.foto != null
+                                ? TinaColores.blanco
+                                : TinaColores.rosaFuerte,
                             espaciado: -0.4,
                           ),
                         ),
@@ -124,7 +116,9 @@ class _Baldosa extends StatelessWidget {
                           style: TinaTipografia.estilo(
                             tamano: 13,
                             peso: FontWeight.w700,
-                            color: TinaColores.blanco,
+                            color: item.foto != null
+                                ? TinaColores.blanco
+                                : TinaColores.naranja,
                           ),
                         ),
                       ],

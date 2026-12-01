@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import '../theme/tina_tema.dart';
 import 'tina_hover.dart';
 
-/// Pastilla para filtrar (categorías, estados de pedido). El activo va en
-/// oscuro. Con [conteo] muestra "Etiqueta · n".
+/// Pastilla para filtrar (categorías, estados de pedido). La activa lleva el
+/// degradado de Tina; las demás, borde rosado suave. Con [conteo] muestra
+/// "Etiqueta · n".
 class TinaChip extends StatelessWidget {
   const TinaChip({
     super.key,
@@ -40,7 +41,11 @@ class TinaChip extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: 40),
               padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
-                color: activo ? TinaColores.tinta : TinaColores.cremaCampo,
+                color: activo ? null : TinaColores.blanco,
+                gradient: activo ? TinaDegradado.horizontal : null,
+                border: activo
+                    ? null
+                    : Border.all(color: TinaColores.dorado, width: 1.5),
                 borderRadius: BorderRadius.circular(999),
               ),
               child: Center(

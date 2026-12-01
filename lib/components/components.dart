@@ -22,6 +22,7 @@ export 'tina_hover.dart';
 export 'tina_intro.dart';
 export 'tina_item_carrito.dart';
 export 'tina_logo.dart';
+export 'tina_marco.dart';
 export 'tina_nav_inferior.dart';
 export 'tina_opcion_compra.dart';
 export 'tina_panel_secciones.dart';

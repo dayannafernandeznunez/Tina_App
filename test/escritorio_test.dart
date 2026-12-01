@@ -230,12 +230,17 @@ void main() {
       expect(find.byType(TinaNavInferior), findsOneWidget);
       expect(find.byType(TinaBarraEscritorio), findsNothing);
 
+      // Los dos collares van lado a lado y cada tarjeta ocupa casi la mitad
+      // del ancho: en celular la grilla es de 2 columnas.
       final y = [
-        for (final id in [1, 2, 3])
-          tester.getTopLeft(_llave('producto-$id')).dy,
+        for (final id in [1, 2]) tester.getTopLeft(_llave('producto-$id')).dy,
       ];
       expect(y[0], y[1]);
-      expect(y[2], greaterThan(y[0]), reason: 'en celular son 2 columnas');
+      expect(
+        tester.getSize(_llave('producto-1')).width,
+        greaterThan(150),
+        reason: 'en celular son 2 columnas',
+      );
     });
   });
 }

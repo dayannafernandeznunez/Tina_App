@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../utils/adaptable.dart';
-import 'tina_fondo_marca.dart';
+import '../theme/tina_tema.dart';
 
-/// Banda de título con el estilo de las piezas de Tina (naranja plano, manchas
-/// rosadas, estrellas y grano). Los textos que lleve dentro deben ser blancos.
+/// Banda de título rellena con el degradado rosado → naranja de Tina. Los
+/// textos que lleve dentro deben ser blancos.
 class TinaEncabezadoMarca extends StatelessWidget {
   const TinaEncabezadoMarca({super.key, required this.child});
 
@@ -13,9 +13,11 @@ class TinaEncabezadoMarca extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final grande = esEscritorio(context);
-    return TinaFondoMarca(
-      variante: VarianteFondo.banda,
-      radio: grande ? 36 : 28,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: TinaDegradado.horizontal,
+        borderRadius: BorderRadius.circular(grande ? 36 : 28),
+      ),
       child: Padding(
         padding: grande
             ? const EdgeInsets.fromLTRB(40, 36, 40, 36)

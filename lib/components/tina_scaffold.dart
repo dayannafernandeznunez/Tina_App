@@ -33,7 +33,7 @@ class TinaScaffold extends StatelessWidget {
     this.onCarrito,
     this.onLogo,
     this.accion,
-    this.conFondo = true,
+    this.conFondo = false,
     this.conPromo = false,
     this.enlaces = const EnlacesTienda(),
   });
@@ -51,7 +51,8 @@ class TinaScaffold extends StatelessWidget {
   final Widget? accion;
 
   /// Pone detrás de la pantalla el fondo de la marca (naranja con manchas
-  /// rosadas, estrellas y grano), muy suave para que no estorbe al contenido.
+  /// rosadas, estrellas y grano), muy suave. Desde el rediseño el fondo es
+  /// blanco y la identidad va en los bordes, así que viene apagado.
   final bool conFondo;
 
   /// Muestra la franja de promoción y el botón de WhatsApp.

@@ -40,6 +40,35 @@ class TinaLista extends StatelessWidget {
   }
 }
 
+/// Centra a [child] con el mismo ancho y márgenes que [TinaLista]. Sirve en
+/// páginas que mezclan franjas de borde a borde con contenido centrado.
+class TinaCentrado extends StatelessWidget {
+  const TinaCentrado({
+    super.key,
+    required this.child,
+    this.anchoMaximo = anchoContenido,
+  });
+
+  final Widget child;
+  final double anchoMaximo;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, restricciones) {
+        final margen = restricciones.maxWidth >= anchoEscritorio ? 24.0 : 20.0;
+        final contenido = math.min(
+          anchoMaximo,
+          restricciones.maxWidth - margen * 2,
+        );
+        return Center(
+          child: SizedBox(width: contenido, child: child),
+        );
+      },
+    );
+  }
+}
+
 /// Dos bloques lado a lado en pantallas anchas y uno sobre otro en las
 /// angostas. Con [tarjetaDerecha] el bloque derecho va dentro de una tarjeta
 /// (solo cuando está al lado).

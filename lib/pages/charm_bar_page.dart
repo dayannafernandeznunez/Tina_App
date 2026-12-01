@@ -150,19 +150,21 @@ class _Portada extends StatelessWidget {
         child: titulo,
       );
     }
-    return ClipRRect(
+    return TinaMarco(
       key: const ValueKey('charm-portada-foto'),
-      borderRadius: BorderRadius.circular(32),
+      radio: 32,
       child: AspectRatio(
         aspectRatio: 3,
         child: Stack(
           fit: StackFit.expand,
           children: [
             TinaImagenRed(url: foto!, radio: 0),
+            // Sombra suave a la izquierda, solo para que el título se lea.
             const DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Color(0xCC2A1608), Color(0x002A1608)],
+                  colors: [Color(0x66000000), Color(0x00000000)],
+                  stops: [0, 0.7],
                 ),
               ),
             ),
@@ -247,28 +249,11 @@ class _Vista extends StatelessWidget {
       children: [
         AspectRatio(
           aspectRatio: 1,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(28),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: RadialGradient(
-                      center: Alignment(-0.4, -0.5),
-                      radius: 1.2,
-                      colors: [
-                        Color(0xFFFFB347),
-                        TinaColores.naranja,
-                        TinaColores.rosa,
-                      ],
-                      stops: [0, 0.55, 1],
-                    ),
-                  ),
-                ),
-                if (fotos.isNotEmpty) TinaImagenRed(url: fotos.first, radio: 0),
-              ],
-            ),
+          child: TinaMarco(
+            radio: 30,
+            child: fotos.isNotEmpty
+                ? TinaImagenRed(url: fotos.first, radio: 0)
+                : const TinaFotoVacia(texto: 'Foto del collar'),
           ),
         ),
         Container(

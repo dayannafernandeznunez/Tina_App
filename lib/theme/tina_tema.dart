@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Colores tomados de la galería de componentes de Tina.
+/// Colores de Tina: naranja, rosado y blanco. Nada café: los textos son casi
+/// negros con un toque rosado.
 class TinaColores {
   TinaColores._();
 
@@ -9,16 +10,22 @@ class TinaColores {
   static const Color naranjaHover = Color(0xFFFF7A1A);
   static const Color rojo = Color(0xFFD81E45);
   static const Color rosa = Color(0xFFE8566C);
-  static const Color dorado = Color(0xFFAE8C5C);
-  static const Color tinta = Color(0xFF2A1608);
-  static const Color marron = Color(0xFF7A5A3E);
+
+  /// Líneas y bordes finos: rosado suave (antes dorado).
+  static const Color dorado = Color(0xFFF2C9CF);
+  static const Color tinta = Color(0xFF2B1A22);
+
+  /// Texto secundario: gris rosado (antes era café).
+  static const Color marron = Color(0xFF94707B);
   static const Color durazno = Color(0xFFFFD2A0);
-  static const Color melocoton = Color(0xFFFFE3CC);
-  static const Color crema = Color(0xFFFFF8EF);
+  static const Color melocoton = Color(0xFFFFE4E1);
+
+  /// Fondo de las pantallas: blanco. La identidad va en los bordes.
+  static const Color crema = Color(0xFFFFFFFF);
   static const Color cremaBarra = Color(0xFFFFFFFF);
   static const Color cremaCampo = Color(0xFFFFFFFF);
-  static const Color cremaSuave = Color(0xFFFFF1E2);
-  static const Color cremaHover = Color(0xFFFFEEDD);
+  static const Color cremaSuave = Color(0xFFFFF4F2);
+  static const Color cremaHover = Color(0xFFFFEAE6);
   static const Color blanco = Color(0xFFFFFFFF);
 
   // Estilo del carrusel de la feria: naranja plano, manchas rosadas y coral.
@@ -26,9 +33,35 @@ class TinaColores {
   static const Color rosaFuerte = Color(0xFFD8416A);
   static const Color coral = Color(0xFFE8452C);
 
-  /// Fondo de los campos de texto y de las pastillas: durazno suave, sin borde.
-  static const Color campo = Color(0xFFFFEEDF);
-  static const Color campoHover = Color(0xFFFFE4CC);
+  /// Fondo de los campos de texto y de las pastillas: rosado muy suave.
+  static const Color campo = Color(0xFFFFF1EE);
+  static const Color campoHover = Color(0xFFFFE6E1);
+}
+
+/// El sello de Tina: el degradado rosado → naranja de los bordes, las franjas
+/// y los botones principales.
+class TinaDegradado {
+  TinaDegradado._();
+
+  static const LinearGradient horizontal = LinearGradient(
+    colors: [TinaColores.rosa, TinaColores.naranja],
+  );
+
+  static const LinearGradient diagonal = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [TinaColores.rosa, TinaColores.naranja],
+  );
+
+  /// El relleno de los espacios sin foto: durazno y rosado muy suaves.
+  static const LinearGradient vacio = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFFFFF4F2), Color(0xFFFFE7DA)],
+  );
+
+  /// Grosor de los bordes con degradado: 2 mm (en la web, 1 mm ≈ 3,78 px).
+  static const double borde = 7.5;
 }
 
 /// Tipografía de Tina: Bricolage Grotesque (pesos 500 y 800) y, para los

@@ -5,8 +5,8 @@ import 'estrella_tina.dart';
 
 enum VarianteBoton { principal, secundario }
 
-/// Botón de Tina. El principal es naranja con estrella; el secundario es
-/// crema con borde dorado. Ocupa todo el ancho disponible.
+/// Botón de Tina. El principal lleva el degradado rosado → naranja con una
+/// estrella; el secundario es rosado muy suave. Ocupa todo el ancho disponible.
 class TinaBoton extends StatefulWidget {
   const TinaBoton({
     super.key,
@@ -36,12 +36,17 @@ class _TinaBotonState extends State<TinaBoton> {
 
     final decoracion = principal
         ? BoxDecoration(
-            color: _presionado
-                ? const Color(0xFFE85F00)
-                : _encima
-                ? TinaColores.naranjaHover
-                : TinaColores.naranja,
+            gradient: TinaDegradado.horizontal,
             borderRadius: BorderRadius.circular(999),
+            boxShadow: _encima && !_presionado
+                ? const [
+                    BoxShadow(
+                      color: Color(0x33E8566C),
+                      blurRadius: 14,
+                      offset: Offset(0, 6),
+                    ),
+                  ]
+                : null,
           )
         : BoxDecoration(
             color: _presionado || _encima

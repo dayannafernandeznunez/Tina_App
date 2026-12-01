@@ -167,7 +167,7 @@ void main() {
     ) async {
       await _abrir(tester);
 
-      expect(find.text('ARMA TU COLLAR'), findsOneWidget);
+      expect(find.text('propio collar'), findsOneWidget);
       await _tocar(tester, _llave('banner-charm-bar'));
 
       expect(find.text('Crea un collar único'), findsOneWidget);

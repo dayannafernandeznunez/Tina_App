@@ -8,6 +8,7 @@ import 'tina_campo.dart';
 import 'tina_enlaces.dart';
 import 'tina_hover.dart';
 import 'tina_logo.dart';
+import 'tina_marco.dart';
 
 /// Pie de página de la tienda: quiénes somos, a dónde ir, cómo funcionan los
 /// envíos y los pagos, y las redes (solo las que estén en [TiendaConfig]).
@@ -126,66 +127,69 @@ class TinaPiePagina extends StatelessWidget {
         ),
     ];
 
-    return Container(
+    // Blanco con el borde de Tina, como el resto de la tienda.
+    return TinaMarco(
       key: const ValueKey('pie-pagina'),
-      padding: const EdgeInsets.fromLTRB(26, 28, 26, 22),
-      decoration: BoxDecoration(
-        color: TinaColores.blanco.withValues(alpha: 0.92),
-        borderRadius: BorderRadius.circular(28),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 22,
-        children: [
-          TinaLogo(onTap: onLogo, tamano: 34),
-          LayoutBuilder(
-            builder: (context, restricciones) {
-              final porFila = restricciones.maxWidth < 560
-                  ? 1
-                  : restricciones.maxWidth < 860
-                  ? 2
-                  : columnas.length;
-              final ancho =
-                  (restricciones.maxWidth - 28 * (porFila - 1)) / porFila;
-              return Wrap(
-                spacing: 28,
-                runSpacing: 24,
-                children: [
-                  for (final c in columnas) SizedBox(width: ancho, child: c),
-                ],
-              );
-            },
-          ),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final m in _medios)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    color: TinaColores.campo,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    m,
-                    style: TinaTipografia.estilo(
-                      tamano: 12,
-                      peso: FontWeight.w800,
-                      color: TinaColores.marron,
+      radio: 30,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(26, 28, 26, 22),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 22,
+          children: [
+            TinaLogo(onTap: onLogo, tamano: 34),
+            LayoutBuilder(
+              builder: (context, restricciones) {
+                final porFila = restricciones.maxWidth < 560
+                    ? 1
+                    : restricciones.maxWidth < 860
+                    ? 2
+                    : columnas.length;
+                final ancho =
+                    (restricciones.maxWidth - 28 * (porFila - 1)) / porFila;
+                return Wrap(
+                  spacing: 28,
+                  runSpacing: 24,
+                  children: [
+                    for (final c in columnas) SizedBox(width: ancho, child: c),
+                  ],
+                );
+              },
+            ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final m in _medios)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: TinaColores.campo,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      m,
+                      style: TinaTipografia.estilo(
+                        tamano: 12,
+                        peso: FontWeight.w800,
+                        color: TinaColores.marron,
+                      ),
                     ),
                   ),
-                ),
-            ],
-          ),
-          Text(
-            '© ${DateTime.now().year} Tina. Hecho a mano en Colombia.',
-            style: TinaTipografia.estilo(tamano: 12, color: TinaColores.marron),
-          ),
-        ],
+              ],
+            ),
+            Text(
+              '© ${DateTime.now().year} Tina. Hecho a mano en Colombia.',
+              style: TinaTipografia.estilo(
+                tamano: 12,
+                color: TinaColores.marron,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -208,6 +212,7 @@ class _Columna extends StatelessWidget {
           style: TinaTipografia.estilo(
             tamano: 13,
             peso: FontWeight.w800,
+            color: TinaColores.rosaFuerte,
             espaciado: 0.6,
           ),
         ),

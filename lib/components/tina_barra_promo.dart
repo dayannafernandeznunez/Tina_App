@@ -16,7 +16,7 @@ class TinaBarraPromo extends StatelessWidget {
       key: const ValueKey('barra-promo'),
       height: alto,
       width: double.infinity,
-      color: TinaColores.rosaFuerte,
+      decoration: const BoxDecoration(gradient: TinaDegradado.horizontal),
       alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: FittedBox(

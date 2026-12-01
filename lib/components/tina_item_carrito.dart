@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/tina_tema.dart';
 import 'tina_hover.dart';
 import 'tina_imagen_red.dart';
+import 'tina_marco.dart';
 import 'tina_selector_cantidad.dart';
 
 /// Una línea del carrito: muestra del color, nombre, variante, cantidad
@@ -46,34 +47,26 @@ class TinaItemCarrito extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 12,
         children: [
-          Container(
+          SizedBox(
             width: 72,
             height: 90,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              gradient: const RadialGradient(
-                center: Alignment(-0.4, -0.5),
-                radius: 1.2,
-                colors: [
-                  Color(0xFFFFB347),
-                  TinaColores.naranja,
-                  TinaColores.rosa,
-                ],
-                stops: [0, 0.55, 1],
-              ),
-            ),
-            child: foto != null
-                ? TinaImagenRed(url: foto!, radio: 16)
-                : Center(
-                    child: Container(
-                      width: 26,
-                      height: 26,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
+            child: TinaMarco(
+              radio: 16,
+              grosor: 4,
+              relleno: TinaColores.cremaSuave,
+              child: foto != null
+                  ? TinaImagenRed(url: foto!, radio: 0)
+                  : Center(
+                      child: Container(
+                        width: 26,
+                        height: 26,
+                        decoration: BoxDecoration(
+                          color: color,
+                          shape: BoxShape.circle,
+                        ),
                       ),
                     ),
-                  ),
+            ),
           ),
           Expanded(
             child: Column(

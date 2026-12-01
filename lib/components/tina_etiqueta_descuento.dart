@@ -28,7 +28,8 @@ class TinaEtiquetaDescuento extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.fromLTRB(10, 8, 14, 8),
           decoration: BoxDecoration(
-            color: fuerte ? TinaColores.naranja : TinaColores.cremaSuave,
+            color: fuerte ? null : TinaColores.cremaSuave,
+            gradient: fuerte ? TinaDegradado.horizontal : null,
             borderRadius: BorderRadius.circular(18),
           ),
           child: Row(

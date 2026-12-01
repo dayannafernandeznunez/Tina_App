@@ -147,8 +147,9 @@ class ListaPage extends StatelessWidget {
                 child: Text(
                   categoriaActiva,
                   style: TinaTipografia.estilo(
-                    tamano: 30,
+                    tamano: 32,
                     peso: FontWeight.w800,
+                    color: TinaColores.naranja,
                     espaciado: -0.9,
                   ),
                 ),

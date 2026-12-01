@@ -4,9 +4,10 @@ import '../theme/tina_tema.dart';
 import 'tina_hover.dart';
 import 'estrella_tina.dart';
 import 'tina_imagen_red.dart';
+import 'tina_marco.dart';
 
-/// Galería de fotos de un producto con flechas y puntos. El prototipo pinta un
-/// degradado de marca distinto por foto en lugar de la imagen real.
+/// Galería de fotos de un producto con flechas y puntos, dentro del borde de
+/// Tina. Sin fotos se ve el espacio suave de "Foto pronto".
 class TinaFotoProducto extends StatelessWidget {
   const TinaFotoProducto({
     super.key,
@@ -16,32 +17,12 @@ class TinaFotoProducto extends StatelessWidget {
     this.fotos = const [],
   });
 
-  /// Direcciones de las fotos reales. Si está vacía se muestra el degradado.
+  /// Direcciones de las fotos reales. Si está vacía se ve "Foto pronto".
   final List<String> fotos;
 
   final int total;
   final int actual;
   final ValueChanged<int> onCambiar;
-
-  static const List<Gradient> _fondos = [
-    RadialGradient(
-      center: Alignment(-0.4, -0.5),
-      radius: 1.2,
-      colors: [Color(0xFFFFB347), TinaColores.naranja, TinaColores.rosa],
-      stops: [0, 0.55, 1],
-    ),
-    LinearGradient(
-      begin: Alignment.topRight,
-      end: Alignment.bottomLeft,
-      colors: [TinaColores.rosa, TinaColores.naranja, Color(0xFFFFB347)],
-    ),
-    RadialGradient(
-      center: Alignment(0.5, -0.3),
-      radius: 1.2,
-      colors: [Color(0xFFFFD2A0), TinaColores.rosa, TinaColores.rojo],
-      stops: [0, 0.5, 1],
-    ),
-  ];
 
   void _mover(int paso) => onCambiar((actual + paso + total) % total);
 
@@ -52,12 +33,8 @@ class TinaFotoProducto extends StatelessWidget {
       children: [
         AspectRatio(
           aspectRatio: 1,
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(28),
-              gradient: _fondos[actual % _fondos.length],
-            ),
-
+          child: TinaMarco(
+            radio: 30,
             child: Stack(
               children: [
                 if (fotos.isNotEmpty)
@@ -65,27 +42,34 @@ class TinaFotoProducto extends StatelessWidget {
                     child: TinaImagenRed(
                       key: ValueKey('foto-$actual'),
                       url: fotos[actual % fotos.length],
-                      radio: 28,
+                      radio: 0,
                     ),
                   )
                 else
-                  Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      spacing: 8,
-                      children: [
-                        const EstrellaTina(
-                          tamano: 34,
-                          color: TinaColores.durazno,
+                  Positioned.fill(
+                    child: DecoratedBox(
+                      decoration: const BoxDecoration(
+                        gradient: TinaDegradado.vacio,
+                      ),
+                      child: Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          spacing: 8,
+                          children: [
+                            const EstrellaTina(
+                              tamano: 30,
+                              color: TinaColores.naranja,
+                            ),
+                            Text(
+                              'Foto ${actual + 1} de $total',
+                              style: TinaTipografia.serif(
+                                tamano: 22,
+                                color: TinaColores.rosa,
+                              ),
+                            ),
+                          ],
                         ),
-                        Text(
-                          'Foto ${actual + 1} de $total',
-                          style: TinaTipografia.serif(
-                            tamano: 22,
-                            color: TinaColores.crema,
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 if (total > 1) ...[
@@ -143,7 +127,7 @@ class TinaFotoProducto extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: i == actual
                               ? TinaColores.naranja
-                              : const Color(0xFFE0CDB5),
+                              : TinaColores.dorado,
                           borderRadius: BorderRadius.circular(999),
                         ),
                       ),
@@ -190,9 +174,10 @@ class _Flecha extends StatelessWidget {
             child: Container(
               width: 40,
               height: 40,
-              decoration: BoxDecoration(
-                color: TinaColores.crema,
+              decoration: const BoxDecoration(
+                color: TinaColores.blanco,
                 shape: BoxShape.circle,
+                boxShadow: [BoxShadow(color: Color(0x22000000), blurRadius: 8)],
               ),
               child: Icon(icono, size: 24, color: TinaColores.tinta),
             ),

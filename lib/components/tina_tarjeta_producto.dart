@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import '../theme/tina_tema.dart';
 import 'tina_hover.dart';
 import 'tina_imagen_red.dart';
+import 'tina_marco.dart';
 
 /// Tarjeta de un producto en las listas: la foto manda. Debajo van el nombre,
 /// el precio y los puntos con los colores disponibles. Con el mouse encima se
 /// ve la segunda foto, si el producto la tiene.
 ///
-/// Sin foto se ve el degradado de marca.
+/// La foto va dentro del borde de 2 mm con el degradado de Tina; sin foto se
+/// ve el espacio suave de "Foto pronto".
 class TinaTarjetaProducto extends StatelessWidget {
   const TinaTarjetaProducto({
     super.key,
@@ -60,26 +62,15 @@ class TinaTarjetaProducto extends StatelessWidget {
             children: [
               AspectRatio(
                 aspectRatio: 0.9,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(22),
+                child: TinaMarco(
+                  radio: 24,
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      const DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: RadialGradient(
-                            center: Alignment(-0.4, -0.5),
-                            radius: 1.2,
-                            colors: [
-                              Color(0xFFFFB347),
-                              TinaColores.naranja,
-                              TinaColores.rosa,
-                            ],
-                            stops: [0, 0.55, 1],
-                          ),
-                        ),
-                      ),
-                      if (foto != null) TinaImagenRed(url: foto!, radio: 0),
+                      if (foto != null)
+                        TinaImagenRed(url: foto!, radio: 0)
+                      else
+                        const TinaFotoVacia(),
                       if (fotoAlterna != null)
                         AnimatedOpacity(
                           key: const ValueKey('foto-alterna'),
@@ -95,26 +86,10 @@ class TinaTarjetaProducto extends StatelessWidget {
                         Positioned(
                           top: 10,
                           left: 10,
-                          child: Container(
+                          child: TinaPastilla(
                             key: const ValueKey('etiqueta-stock'),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: agotado
-                                  ? TinaColores.tinta
-                                  : TinaColores.rosaFuerte,
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              etiqueta,
-                              style: TinaTipografia.estilo(
-                                tamano: 11,
-                                peso: FontWeight.w800,
-                                color: TinaColores.blanco,
-                              ),
-                            ),
+                            texto: etiqueta,
+                            oscura: agotado,
                           ),
                         ),
                     ],
@@ -132,10 +107,12 @@ class TinaTarjetaProducto extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TinaTipografia.estilo(
-                        tamano: 14,
-                        peso: FontWeight.w700,
+                        tamano: 14.5,
+                        peso: FontWeight.w600,
                         altura: 1.2,
-                        color: encima ? TinaColores.naranja : TinaColores.tinta,
+                        color: encima
+                            ? TinaColores.rosaFuerte
+                            : TinaColores.tinta,
                       ),
                     ),
                     Text(
@@ -160,7 +137,10 @@ class TinaTarjetaProducto extends StatelessWidget {
                                 decoration: BoxDecoration(
                                   color: color,
                                   shape: BoxShape.circle,
-                                  border: Border.all(color: Colors.black12),
+                                  border: Border.all(
+                                    color: TinaColores.melocoton,
+                                    width: 1.5,
+                                  ),
                                 ),
                               ),
                           ],

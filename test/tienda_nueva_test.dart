@@ -28,35 +28,38 @@ Future<void> _tocar(WidgetTester tester, Finder finder) async {
 void main() {
   group('Portada', () {
     testWidgets(
-      'tiene la franja de promoción, la cinta, las garantías y el pie',
+      'tiene la franja de promoción, la franja de fotos, la cúpula, las '
+      'garantías y el pie',
       (tester) async {
         await _abrir(tester, tamano: const Size(1400, 5200));
 
         expect(_llave('barra-promo'), findsOneWidget);
         expect(find.textContaining('Envío de \$5.000'), findsWidgets);
-        expect(_llave('cinta-confianza'), findsOneWidget);
+        expect(find.text('como tú, y como ellas'), findsOneWidget);
+        expect(_llave('franja-fotos'), findsOneWidget);
+        expect(_llave('cupula-categorias'), findsOneWidget);
         expect(_llave('garantias'), findsOneWidget);
         expect(_llave('pie-pagina'), findsOneWidget);
       },
     );
 
-    testWidgets('el botón "Comprar ahora" lleva a una categoría', (
+    testWidgets('"Ver todo" de una sección lleva a su categoría', (
       tester,
     ) async {
       await _abrir(tester);
 
-      await _tocar(tester, _llave('hero-comprar'));
+      await _tocar(tester, _llave('ver-mas-Collares'));
 
       expect(_llave('orden-destacados'), findsOneWidget);
       expect(find.textContaining('accesorio'), findsWidgets);
     });
 
-    testWidgets('el mosaico y los círculos llevan a la categoría', (
+    testWidgets('los círculos de la cúpula llevan a la categoría', (
       tester,
     ) async {
       await _abrir(tester, tamano: const Size(1400, 5200));
 
-      await _tocar(tester, _llave('mosaico-Pulseras'));
+      await _tocar(tester, _llave('chip-Pulseras'));
 
       expect(_llave('orden-destacados'), findsOneWidget);
       expect(find.text('2 accesorios'), findsOneWidget);
