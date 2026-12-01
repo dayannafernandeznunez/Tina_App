@@ -34,6 +34,7 @@ for (const f of [
   'migrations/20261119000006_fotos_por_color.sql',
   'migrations/20261119000007_aviso_whatsapp.sql',
   'migrations/20261124000008_charm_bar_y_colecciones.sql',
+  'migrations/20261201000009_categorias_llaveros_y_totes.sql',
 ]) {
   try {
     await db.exec(leer(f));
@@ -49,7 +50,7 @@ await db.exec(`
   grant all on all sequences in schema public to anon, authenticated;
   grant select on auth.users to authenticated;
 `);
-console.log('Los 9 scripts corren sin errores.\n');
+console.log('Los 10 scripts corren sin errores.\n');
 
 let ok = 0, mal = 0;
 const igual = (nombre, real, esperado) => {
@@ -353,6 +354,19 @@ igual('una visitante no ve la lista de suscripciones (la regla de seguridad la d
 await db.exec('reset role');
 igual('el mismo correo no se repite y se guarda en minúsculas', (await q('select correo from suscripcion')).map((c) => c.correo), ['laura@correo.com']);
 igual('hay lugares para las fotos del Charm Bar', (await q("select clave from ajuste_sitio where clave like '%charm_bar%' order by clave")).map((c) => c.clave), ['banner_charm_bar', 'charm_bar_portada']);
+
+// ---- Categorías Llaveros y Totes (script 11).
+console.log('\n--- Categorías Llaveros y Totes');
+await como(null);
+await db.exec('set role anon');
+igual('una visitante ve las categorías Llaveros y Totes', (await q("select nombre from categoria where nombre in ('Llaveros','Totes') order by nombre")).map((c) => c.nombre), ['Llaveros', 'Totes']);
+await db.exec('reset role');
+await db.exec(leer('migrations/20261201000009_categorias_llaveros_y_totes.sql'));
+igual('correr el script otra vez no las duplica', (await q("select count(*)::int n from categoria where nombre in ('Llaveros','Totes')"))[0].n, 2);
+igual('empiezan sin productos', (await q("select count(*)::int n from producto where id_categoria in (select id_categoria from categoria where nombre in ('Llaveros','Totes'))"))[0].n, 0);
+await como(ADMIN);
+await db.query("insert into producto (id_categoria, nombre, precio, activo) values ((select id_categoria from categoria where nombre = 'Llaveros'), 'Llavero de prueba', 12000, true)");
+igual('la administradora puede crear un producto en Llaveros', (await q("select count(*)::int n from producto where nombre = 'Llavero de prueba'"))[0].n, 1);
 
 console.log(`\n${ok} bien, ${mal} mal`);
 process.exit(mal ? 1 : 0);

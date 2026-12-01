@@ -17,6 +17,7 @@ de tu proyecto en Supabase.
 | 8 | `migrations/20261119000006_fotos_por_color.sql` | Cada foto de un producto puede ser de un color: al elegir ese color en la tienda se ven sus fotos. |
 | 9 | `migrations/20261119000007_aviso_whatsapp.sql` | Aviso por WhatsApp: marca cada pedido como avisado (para no repetirlo) y arma lo que lleva el mensaje. |
 | 10 | `migrations/20261124000008_charm_bar_y_colecciones.sql` | Charm Bar (categorías Charm Bar y Charms con un collar base y 8 charms de ejemplo, ocultos y sin stock), colecciones, suscripción por correo y lugares para las fotos del Charm Bar. |
+| 11 | `migrations/20261201000009_categorias_llaveros_y_totes.sql` | Dos categorías nuevas para la portada: **Llaveros** y **Totes**. Quedan vacías; la tienda las muestra cuando tengan un producto visible. |
 
 Los scripts nuevos se agregan al final: si ya ejecutaste los anteriores, solo
 ejecuta los que falten, en orden. La prueba de que funcionan está en
@@ -119,6 +120,13 @@ Cuando quieras abrirlo, en el panel, en **Productos**:
 
 Hasta que haya un collar visible con stock y al menos un charm con stock, la
 página del Charm Bar muestra "abre muy pronto".
+
+## Llaveros y Totes
+
+El script 11 solo crea las dos categorías. Para estrenarlas, en el panel, en
+**Productos** → **Nuevo producto**, elige la categoría *Llaveros* o *Totes* y
+sube al menos una foto de portada. En cuanto haya un producto **visible**, la
+categoría sale en los círculos de la portada y en el menú.
 
 ## Colecciones y suscripciones
 
