@@ -368,6 +368,7 @@ class _ItemFranja extends StatelessWidget {
     final f = foto;
     final marco = TinaMarco(
       radio: 26,
+      grosor: TinaDegradado.bordeGrande,
       child: f == null
           ? const TinaFotoVacia(texto: 'Foto')
           : Stack(
@@ -582,8 +583,9 @@ class _BannerCharmBar extends StatelessWidget {
         ],
       ),
     );
-    final imagen = TinaMarco(
-      radio: 24,
+    // Va dentro del marco del banner: sin borde propio, para no apilar dos.
+    final imagen = ClipRRect(
+      borderRadius: BorderRadius.circular(24),
       child: foto == null
           ? const TinaFotoVacia(texto: 'Foto del Charm Bar')
           : TinaImagenRed(url: foto!, radio: 0),

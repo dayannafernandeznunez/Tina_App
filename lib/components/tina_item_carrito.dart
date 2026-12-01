@@ -52,7 +52,7 @@ class TinaItemCarrito extends StatelessWidget {
             height: 90,
             child: TinaMarco(
               radio: 16,
-              grosor: 4,
+              grosor: TinaDegradado.bordeFino,
               relleno: TinaColores.cremaSuave,
               child: foto != null
                   ? TinaImagenRed(url: foto!, radio: 0)

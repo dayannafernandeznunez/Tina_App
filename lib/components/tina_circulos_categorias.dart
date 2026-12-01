@@ -127,6 +127,7 @@ class _Circulo extends StatelessWidget {
                     height: tamano,
                     child: TinaMarco(
                       circulo: true,
+                      grosor: sobreColor ? 5 : TinaDegradado.bordeFino + 0.5,
                       colorBorde: sobreColor ? TinaColores.blanco : null,
                       child: foto != null
                           ? TinaImagenRed(url: foto!, radio: tamano)

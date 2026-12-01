@@ -131,6 +131,7 @@ class TinaPiePagina extends StatelessWidget {
     return TinaMarco(
       key: const ValueKey('pie-pagina'),
       radio: 30,
+      grosor: TinaDegradado.bordeFino,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(26, 28, 26, 22),
         child: Column(

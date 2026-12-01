@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import '../theme/tina_tema.dart';
 import 'estrella_tina.dart';
 
-/// El sello visual de Tina: un borde de 2 mm con el degradado rosado → naranja
-/// alrededor de una foto, una tarjeta o un bloque. Lo de adentro queda
+/// El sello visual de Tina: un borde con el degradado rosado → naranja
+/// alrededor de una foto, una tarjeta o un bloque. El grosor ([grosor]) cambia
+/// según el tamaño de la pieza (ver [TinaDegradado.bordeGrande], etc.). Lo de adentro queda
 /// recortado con las esquinas redondeadas.
 ///
 /// Con [circulo] el marco es redondo (los círculos de las categorías) y con

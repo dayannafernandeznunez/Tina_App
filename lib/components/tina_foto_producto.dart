@@ -35,6 +35,7 @@ class TinaFotoProducto extends StatelessWidget {
           aspectRatio: 1,
           child: TinaMarco(
             radio: 30,
+            grosor: TinaDegradado.bordeGrande,
             child: Stack(
               children: [
                 if (fotos.isNotEmpty)

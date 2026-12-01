@@ -60,8 +60,13 @@ class TinaDegradado {
     colors: [Color(0xFFFFF4F2), Color(0xFFFFE7DA)],
   );
 
-  /// Grosor de los bordes con degradado: 2 mm (en la web, 1 mm ≈ 3,78 px).
-  static const double borde = 7.5;
+  /// Grosores de los bordes con degradado. No todos miden lo mismo: cuanto más
+  /// grande es la pieza, más grueso es su borde, y lo que va dentro de otro
+  /// marco no lleva borde propio.
+  static const double bordeGrande = 6; // fotos grandes (portada, detalle)
+  static const double bordeMedio = 4; // tarjetas, colecciones, banners
+  static const double bordeFino = 2.5; // miniaturas y bloques anchos
+  static const double borde = bordeMedio;
 }
 
 /// Tipografía de Tina: Bricolage Grotesque (pesos 500 y 800) y, para los
