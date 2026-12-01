@@ -133,8 +133,9 @@ class InicioPage extends StatelessWidget {
       cuerpo: ListView(
         padding: const EdgeInsets.only(bottom: 28),
         children: [
+          // La franja de color y las esquinas de la cúpula son un solo bloque:
+          // no hay nada blanco entre las dos.
           _FranjaPortada(fotos: fotosFranja),
-          const SizedBox(height: 26),
           _Cupula(
             categorias: items,
             onCategoria: onCategoria,
