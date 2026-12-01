@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tina_app/config/tienda_config.dart';
 import 'package:tina_app/screens/tina_screen.dart';
 import 'package:tina_app/theme/tina_tema.dart';
 
@@ -68,9 +69,24 @@ void main() {
     testWidgets('sin número de WhatsApp configurado no se muestra el botón', (
       tester,
     ) async {
+      final guardado = TiendaConfig.whatsapp;
+      TiendaConfig.whatsapp = '';
+      addTearDown(() => TiendaConfig.whatsapp = guardado);
       await _abrir(tester);
 
       expect(_llave('boton-whatsapp'), findsNothing);
+    });
+
+    testWidgets('con el contacto de Tina se ve el WhatsApp y las redes', (
+      tester,
+    ) async {
+      await _abrir(tester, tamano: const Size(1400, 5200));
+
+      expect(TiendaConfig.whatsapp, '573167597373');
+      expect(_llave('boton-whatsapp'), findsOneWidget);
+      expect(find.text('Instagram'), findsOneWidget);
+      expect(find.text('TikTok'), findsOneWidget);
+      expect(find.text('WhatsApp'), findsOneWidget);
     });
   });
 
