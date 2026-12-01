@@ -416,8 +416,9 @@ class _ItemFranja extends StatelessWidget {
   }
 }
 
-/// La cúpula rellena con el degradado: "estamos listas para acompañarte" y
-/// las categorías en círculos blancos.
+/// La cúpula invertida: el bloque lleva el degradado y, adentro, una cúpula
+/// blanca con "estamos listas para acompañarte" y las categorías en círculos
+/// con el borde de Tina. El color se ve solo en las esquinas de afuera.
 class _Cupula extends StatelessWidget {
   const _Cupula({
     required this.categorias,
@@ -438,54 +439,57 @@ class _Cupula extends StatelessWidget {
         return Container(
           key: const ValueKey('cupula-categorias'),
           width: double.infinity,
-          padding: EdgeInsets.fromLTRB(
-            16,
-            grande ? 96 : 60,
-            16,
-            grande ? 44 : 30,
-          ),
-          decoration: BoxDecoration(
-            gradient: TinaDegradado.horizontal,
-            borderRadius: BorderRadius.vertical(
-              top: Radius.elliptical(ancho / 2, grande ? 110 : 56),
+          decoration: const BoxDecoration(gradient: TinaDegradado.horizontal),
+          child: Container(
+            width: double.infinity,
+            padding: EdgeInsets.fromLTRB(
+              16,
+              grande ? 96 : 60,
+              16,
+              grande ? 44 : 30,
             ),
-          ),
-          child: Column(
-            children: [
-              Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: 'estamos ',
-                      style: TinaTipografia.estilo(
-                        tamano: grande ? 34 : 26,
-                        peso: FontWeight.w800,
-                        color: TinaColores.blanco,
-                        espaciado: -0.6,
-                      ),
-                    ),
-                    TextSpan(
-                      text: 'listas para acompañarte',
-                      style: TinaTipografia.serif(
-                        tamano: grande ? 34 : 26,
-                        color: const Color(0xFFFFF4EA),
-                      ),
-                    ),
-                  ],
-                ),
-                textAlign: TextAlign.center,
+            decoration: BoxDecoration(
+              color: TinaColores.blanco,
+              borderRadius: BorderRadius.vertical(
+                top: Radius.elliptical(ancho / 2, grande ? 110 : 56),
               ),
-              SizedBox(height: grande ? 22 : 18),
-              Center(
-                child: TinaCirculosCategorias(
-                  categorias: categorias,
-                  onTap: onCategoria,
-                  mostrarTodos: false,
-                  sobreColor: true,
-                  maximo: maximo,
+            ),
+            child: Column(
+              children: [
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: 'estamos ',
+                        style: TinaTipografia.estilo(
+                          tamano: grande ? 34 : 26,
+                          peso: FontWeight.w800,
+                          color: TinaColores.naranja,
+                          espaciado: -0.6,
+                        ),
+                      ),
+                      TextSpan(
+                        text: 'listas para acompañarte',
+                        style: TinaTipografia.serif(
+                          tamano: grande ? 34 : 26,
+                          color: TinaColores.rosa,
+                        ),
+                      ),
+                    ],
+                  ),
+                  textAlign: TextAlign.center,
                 ),
-              ),
-            ],
+                SizedBox(height: grande ? 22 : 18),
+                Center(
+                  child: TinaCirculosCategorias(
+                    categorias: categorias,
+                    onTap: onCategoria,
+                    mostrarTodos: false,
+                    maximo: maximo,
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },
