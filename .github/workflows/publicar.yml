@@ -1,0 +1,58 @@
+# Publica la tienda en GitHub Pages (tinadeilatina.com) cada vez que se sube
+# algo a main. Primero corre las pruebas: si alguna falla, no se publica nada.
+name: Publicar la tienda
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si llegan dos subidas seguidas, la más nueva reemplaza a la que esté en cola.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Instalar dependencias
+        run: flutter pub get
+
+      - name: Pruebas
+        run: flutter test
+
+      - name: Construir la versión web
+        # La tienda vive en la raíz del dominio, por eso la base es "/".
+        run: flutter build web --release --base-href /
+
+      - name: Dominio y rutas
+        run: |
+          echo "tinadeilatina.com" > build/web/CNAME
+          cp build/web/index.html build/web/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

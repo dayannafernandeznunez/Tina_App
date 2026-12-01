@@ -55,6 +55,26 @@ Esa llave está hecha para ir dentro de la app: **lo que protege los datos son l
 reglas de seguridad de la base de datos**, no esconderla. La llave `service_role`
 o `secret` nunca debe estar en el repositorio.
 
+## Publicación en tinadeilatina.com
+
+La tienda se publica sola en **GitHub Pages** cada vez que se sube algo a
+`main`: el flujo [`.github/workflows/publicar.yml`](.github/workflows/publicar.yml)
+corre las pruebas, construye la versión web y la publica. Si una prueba falla,
+no se publica nada y queda en línea la versión anterior.
+
+Configuración que se hace una sola vez:
+
+1. **GitHub** → *Settings* → *Pages*: en *Source* elegir **GitHub Actions**; en
+   *Custom domain* escribir `tinadeilatina.com` y, cuando el certificado esté
+   listo, marcar **Enforce HTTPS**.
+2. **GoDaddy** → *DNS* del dominio: cuatro registros `A` para `@` que apunten a
+   `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`,
+   y un `CNAME` `www` que apunte a `dayannafernandeznunez.github.io`. Se borran el
+   registro `A` de “Parked” y cualquier reenvío (*forwarding*).
+3. **Supabase**: el secreto `SITIO_URL` pasa a `https://tinadeilatina.com` (es a
+   donde Wompi devuelve a la clienta) y, en *Authentication* → *URL
+   Configuration*, el *Site URL* y las *Redirect URLs* usan el dominio.
+
 ## Pasarela de pago: modo de pruebas
 
 La integración con la pasarela de pago **Wompi** está en **modo de pruebas**
