@@ -35,6 +35,7 @@ for (const f of [
   'migrations/20261119000007_aviso_whatsapp.sql',
   'migrations/20261124000008_charm_bar_y_colecciones.sql',
   'migrations/20261201000009_categorias_llaveros_y_totes.sql',
+  'migrations/20261202000010_productos_corazones_orquideas_y_flores.sql',
 ]) {
   try {
     await db.exec(leer(f));
@@ -50,7 +51,7 @@ await db.exec(`
   grant all on all sequences in schema public to anon, authenticated;
   grant select on auth.users to authenticated;
 `);
-console.log('Los 10 scripts corren sin errores.\n');
+console.log('Los 11 scripts corren sin errores.\n');
 
 let ok = 0, mal = 0;
 const igual = (nombre, real, esperado) => {
@@ -367,6 +368,22 @@ igual('empiezan sin productos', (await q("select count(*)::int n from producto w
 await como(ADMIN);
 await db.query("insert into producto (id_categoria, nombre, precio, activo) values ((select id_categoria from categoria where nombre = 'Llaveros'), 'Llavero de prueba', 12000, true)");
 igual('la administradora puede crear un producto en Llaveros', (await q("select count(*)::int n from producto where nombre = 'Llavero de prueba'"))[0].n, 1);
+
+// ---- Productos nuevos: corazones, orquídeas y flores (script 12).
+console.log('\n--- Collar Corazones, Aretes Orquídea y Collar Flor de Mostacilla');
+await como(null);
+await db.exec('set role anon');
+igual('una visitante ve los tres productos con su precio', await q("select nombre, precio::int p from producto where nombre in ('Collar Corazones','Aretes Orquídea','Collar Flor de Mostacilla') order by nombre"), [{ nombre: 'Aretes Orquídea', p: 25000 }, { nombre: 'Collar Corazones', p: 30000 }, { nombre: 'Collar Flor de Mostacilla', p: 30000 }]);
+igual('cada producto es uno solo con varios colores', await q("select p.nombre, count(*)::int n from variante_producto v join producto p using (id_producto) where p.nombre in ('Collar Corazones','Aretes Orquídea','Collar Flor de Mostacilla') group by p.nombre order by p.nombre"), [{ nombre: 'Aretes Orquídea', n: 3 }, { nombre: 'Collar Corazones', n: 2 }, { nombre: 'Collar Flor de Mostacilla', n: 4 }]);
+igual('los colores del collar de flores', (await q("select v.color from variante_producto v join producto p using (id_producto) where p.nombre = 'Collar Flor de Mostacilla' order by v.id_variante")).map((c) => c.color), ['Rojo', 'Dorado', 'Vinotinto', 'Negro']);
+igual('las fotos de cada producto', await q("select p.nombre, count(*)::int n from imagen_producto i join producto p using (id_producto) where p.nombre in ('Collar Corazones','Aretes Orquídea','Collar Flor de Mostacilla') group by p.nombre order by p.nombre"), [{ nombre: 'Aretes Orquídea', n: 3 }, { nombre: 'Collar Corazones', n: 6 }, { nombre: 'Collar Flor de Mostacilla', n: 4 }]);
+igual('cada foto es de un color que el producto sí tiene', (await q("select count(*)::int n from imagen_producto i join producto p using (id_producto) where p.nombre in ('Collar Corazones','Aretes Orquídea','Collar Flor de Mostacilla') and not exists (select 1 from variante_producto v where v.id_producto = i.id_producto and v.color = i.color)"))[0].n, 0);
+igual('el collar de corazones va en Collares y los aretes en Aretes', await q("select p.nombre, c.nombre cat from producto p join categoria c using (id_categoria) where p.nombre in ('Collar Corazones','Aretes Orquídea') order by p.nombre"), [{ nombre: 'Aretes Orquídea', cat: 'Aretes' }, { nombre: 'Collar Corazones', cat: 'Collares' }]);
+igual('los tres están visibles y con stock', (await q("select count(*)::int n from producto p where p.nombre in ('Collar Corazones','Aretes Orquídea','Collar Flor de Mostacilla') and p.activo and exists (select 1 from variante_producto v where v.id_producto = p.id_producto and v.stock > 0)"))[0].n, 3);
+igual('la foto de la modelo es la portada del inicio', (await q("select url from ajuste_sitio where clave = 'portada_inicio'"))[0].url, '/fotos/banner-modelo.jpg');
+await db.exec('reset role');
+await db.exec(leer('migrations/20261202000010_productos_corazones_orquideas_y_flores.sql'));
+igual('correr el script otra vez no repite productos, colores ni fotos', (await q("select (select count(*) from producto where nombre in ('Collar Corazones','Aretes Orquídea','Collar Flor de Mostacilla'))::int p, (select count(*) from variante_producto v join producto p using (id_producto) where p.nombre in ('Collar Corazones','Aretes Orquídea','Collar Flor de Mostacilla'))::int v, (select count(*) from imagen_producto i join producto p using (id_producto) where p.nombre in ('Collar Corazones','Aretes Orquídea','Collar Flor de Mostacilla'))::int i"))[0], { p: 3, v: 9, i: 13 });
 
 console.log(`\n${ok} bien, ${mal} mal`);
 process.exit(mal ? 1 : 0);

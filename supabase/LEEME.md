@@ -18,6 +18,7 @@ de tu proyecto en Supabase.
 | 9 | `migrations/20261119000007_aviso_whatsapp.sql` | Aviso por WhatsApp: marca cada pedido como avisado (para no repetirlo) y arma lo que lleva el mensaje. |
 | 10 | `migrations/20261124000008_charm_bar_y_colecciones.sql` | Charm Bar (categorías Charm Bar y Charms con un collar base y 8 charms de ejemplo, ocultos y sin stock), colecciones, suscripción por correo y lugares para las fotos del Charm Bar. |
 | 11 | `migrations/20261201000009_categorias_llaveros_y_totes.sql` | Dos categorías nuevas para la portada: **Llaveros** y **Totes**. Quedan vacías; la tienda las muestra cuando tengan un producto visible. |
+| 12 | `migrations/20261202000010_productos_corazones_orquideas_y_flores.sql` | Tres productos con sus colores y fotos: **Collar Corazones** (Blanco, Rojo), **Aretes Orquídea** (Blanco, Fucsia, Lila) y **Collar Flor de Mostacilla** (Rojo, Dorado, Vinotinto, Negro), más la foto de la modelo como portada del inicio. **Antes de ejecutarlo, cambia el stock** (`v_stock`, al principio del script). |
 
 Los scripts nuevos se agregan al final: si ya ejecutaste los anteriores, solo
 ejecuta los que falten, en orden. La prueba de que funcionan está en
@@ -120,6 +121,20 @@ Cuando quieras abrirlo, en el panel, en **Productos**:
 
 Hasta que haya un collar visible con stock y al menos un charm con stock, la
 página del Charm Bar muestra "abre muy pronto".
+
+## Collares, aretes y flores: productos con colores
+
+El script 12 crea tres productos, cada uno **uno solo con varios colores**, no un
+producto por color. Las fotos están en la carpeta `web/fotos/` (se publican junto
+con la tienda, por eso hay que subir los cambios a GitHub **antes** de ejecutar el
+script) y cada foto lleva el color al que pertenece: al elegir un color en la
+tienda se ven sus fotos.
+
+- **Stock:** el script pone 3 piezas de cada color (`v_stock`). Cámbialo por lo
+  que de verdad tengas antes de ejecutarlo, o corrígelo después en el panel →
+  **Productos** → editar el producto → stock de cada color.
+- **Más adelante** puedes cambiar o agregar fotos desde el panel; las que se suban
+  ahí se guardan en Supabase y no hace falta tocar `web/fotos/`.
 
 ## Llaveros y Totes
 
