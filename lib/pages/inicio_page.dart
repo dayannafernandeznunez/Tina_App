@@ -137,11 +137,15 @@ class InicioPage extends StatelessWidget {
           // La franja de color y las esquinas de la cúpula son un solo bloque:
           // no hay nada blanco entre las dos.
           _FranjaPortada(fotos: fotosFranja),
-          _Cupula(
-            categorias: items,
-            onCategoria: onCategoria,
-            // En celular solo caben tres círculos de forma simétrica.
-            maximo: ancho < 600 ? 3 : null,
+          // Sube un píxel sobre la franja para que no asome una línea entre las dos.
+          Transform.translate(
+            offset: const Offset(0, -1),
+            child: _Cupula(
+              categorias: items,
+              onCategoria: onCategoria,
+              // En celular solo caben tres círculos de forma simétrica.
+              maximo: ancho < 600 ? 3 : null,
+            ),
           ),
           for (final s in secciones) ...[
             const SizedBox(height: 40),
@@ -276,7 +280,7 @@ class _FranjaPortada extends StatelessWidget {
           style: TinaTipografia.estilo(
             tamano: grande ? 62 : 44,
             peso: FontWeight.w800,
-            color: TinaColores.naranja,
+            color: TinaColores.blanco,
             espaciado: grande ? -1.6 : -1.1,
             altura: 0.98,
           ),
@@ -286,52 +290,50 @@ class _FranjaPortada extends StatelessWidget {
           'como tú, y como ellas',
           style: TinaTipografia.serif(
             tamano: grande ? 46 : 32,
-            color: TinaColores.rosa,
+            color: const Color(0xFFFFF4EA),
             altura: 1,
           ),
         ),
       ],
     );
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const TinaFranja(),
-        Padding(
-          padding: EdgeInsets.symmetric(vertical: grande ? 30 : 22),
-          child: LayoutBuilder(
-            builder: (context, restricciones) {
-              final margen = grande ? 24.0 : 20.0;
-              if (grande) {
-                return Row(
-                  children: [
-                    SizedBox(width: margen),
-                    SizedBox(width: 340, child: lema),
-                    const SizedBox(width: 28),
-                    Expanded(child: _Carrusel(fotos: fotos, anchoFoto: 210)),
-                  ],
-                );
-              }
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+    // Toda la franja va rellena con el degradado: el lema y las fotos encima.
+    return Container(
+      key: const ValueKey('franja-portada'),
+      decoration: const BoxDecoration(gradient: TinaDegradado.horizontal),
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: grande ? 44 : 34),
+        child: LayoutBuilder(
+          builder: (context, restricciones) {
+            final margen = grande ? 24.0 : 20.0;
+            if (grande) {
+              return Row(
                 children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: margen),
-                    child: lema,
-                  ),
-                  const SizedBox(height: 18),
-                  _Carrusel(
-                    fotos: fotos,
-                    anchoFoto: restricciones.maxWidth * 0.62,
-                    margenInicial: margen,
-                  ),
+                  SizedBox(width: margen),
+                  SizedBox(width: 340, child: lema),
+                  const SizedBox(width: 28),
+                  Expanded(child: _Carrusel(fotos: fotos, anchoFoto: 210)),
                 ],
               );
-            },
-          ),
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: margen),
+                  child: lema,
+                ),
+                const SizedBox(height: 18),
+                _Carrusel(
+                  fotos: fotos,
+                  anchoFoto: restricciones.maxWidth * 0.62,
+                  margenInicial: margen,
+                ),
+              ],
+            );
+          },
         ),
-        const TinaFranja(),
-      ],
+      ),
     );
   }
 }
@@ -379,6 +381,7 @@ class _ItemFranja extends StatelessWidget {
     final marco = TinaMarco(
       radio: 26,
       grosor: TinaDegradado.bordeGrande,
+      colorBorde: TinaColores.blanco,
       child: f == null
           ? const TinaFotoVacia(texto: 'Foto')
           : Stack(
@@ -453,11 +456,13 @@ class _Cupula extends StatelessWidget {
           key: const ValueKey('cupula-categorias'),
           width: double.infinity,
           decoration: const BoxDecoration(gradient: TinaDegradado.horizontal),
+          // El degradado asoma en las esquinas de arriba y en una banda al pie.
+          padding: EdgeInsets.only(bottom: grande ? 36 : 26),
           child: Container(
             width: double.infinity,
             padding: EdgeInsets.fromLTRB(
               16,
-              grande ? 130 : 96,
+              grande ? 140 : 110,
               16,
               grande ? 44 : 30,
             ),
@@ -465,7 +470,7 @@ class _Cupula extends StatelessWidget {
               color: TinaColores.crema,
               borderRadius: BorderRadius.vertical(
                 // Cuanto más alto el radio, más ancho el arco de color.
-                top: Radius.elliptical(ancho / 2, grande ? 210 : 110),
+                top: Radius.elliptical(ancho / 2, grande ? 260 : 140),
               ),
             ),
             child: Column(
