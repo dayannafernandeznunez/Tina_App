@@ -89,6 +89,18 @@ void main() {
       expect(foto.right, lessThanOrEqualTo(ancho));
       expect(foto.width, greaterThan(150));
 
+      // El marco tiene la misma forma que las fotos (9:10): se ven completas,
+      // sin cortarles arriba ni abajo.
+      final marco = tester.getRect(
+        find
+            .descendant(
+              of: find.byType(TinaFotoProducto),
+              matching: find.byType(AspectRatio),
+            )
+            .first,
+      );
+      expect(marco.width / marco.height, closeTo(0.9, 0.01));
+
       // Y las miniaturas empiezan dentro de la pantalla.
       final miniatura = tester.getRect(
         find.byKey(const ValueKey('miniatura-0')),

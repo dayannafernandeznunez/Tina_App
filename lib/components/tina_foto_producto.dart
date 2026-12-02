@@ -24,6 +24,10 @@ class TinaFotoProducto extends StatelessWidget {
   final int actual;
   final ValueChanged<int> onCambiar;
 
+  /// Proporción del marco (ancho / alto): la misma de las fotos de los productos
+  /// (900 × 1000), para que se vean completas, sin cortarles arriba ni abajo.
+  static const double formatoFoto = 0.9;
+
   void _mover(int paso) => onCambiar((actual + paso + total) % total);
 
   @override
@@ -32,7 +36,7 @@ class TinaFotoProducto extends StatelessWidget {
       spacing: 12,
       children: [
         AspectRatio(
-          aspectRatio: 1,
+          aspectRatio: formatoFoto,
           child: TinaMarco(
             radio: 30,
             grosor: TinaDegradado.bordeGrande,
