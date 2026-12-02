@@ -420,5 +420,20 @@ await db.exec('reset role');
 await db.exec(leer('migrations/20261203000011_collares_corazon_cangrejo_tubular_y_estrella.sql'));
 igual('correr el script otra vez no repite nada', (await q(`select (select count(*) from producto where nombre in ${NUEVOS})::int p, (select count(*) from variante_producto v join producto p using (id_producto) where p.nombre in ${NUEVOS})::int v, (select count(*) from imagen_producto i join producto p using (id_producto) where p.nombre in ${NUEVOS})::int i`))[0], { p: 4, v: 9, i: 8 });
 
+// ---- Charm Bar listo para mostrar (script 14).
+console.log('\n--- Charm Bar listo para mostrar');
+await db.exec(leer('migrations/20261203000012_charm_bar_listo_para_mostrar.sql'));
+await como(null);
+await db.exec('set role anon');
+igual('una visitante ya ve el collar del Charm Bar con 7 colores × 2 formas', (await q("select count(*)::int n from variante_producto v join producto p using (id_producto) join categoria c using (id_categoria) where c.nombre = 'Charm Bar' and p.activo"))[0].n, 14);
+igual('los 7 colores del collar', (await q("select distinct v.color from variante_producto v join producto p using (id_producto) join categoria c using (id_categoria) where c.nombre = 'Charm Bar' and p.activo order by v.color")).map((c) => c.color), ['Blanco', 'Naranja', 'Palo rosa', 'Rojo', 'Rosado', 'Turquesa', 'Vinotinto']);
+igual('las dos formas de poner los charms', (await q("select distinct v.talla from variante_producto v join producto p using (id_producto) join categoria c using (id_categoria) where c.nombre = 'Charm Bar' and p.activo order by v.talla")).map((c) => c.talla), ['Charms fijos', 'Charms removibles']);
+igual('hay 12 dijes visibles, con stock y a $12.000', (await q("select count(*)::int n, min(p.precio)::int mn, max(p.precio)::int mx from producto p join categoria c using (id_categoria) where c.nombre = 'Charms' and p.activo and exists (select 1 from variante_producto v where v.id_producto = p.id_producto and v.stock > 0)"))[0], { n: 12, mn: 12000, mx: 12000 });
+igual('cada dije tiene su foto', (await q("select count(*)::int n from producto p join categoria c using (id_categoria) where c.nombre = 'Charms' and p.activo and exists (select 1 from imagen_producto i where i.id_producto = p.id_producto)"))[0].n, 12);
+igual('el collar tiene una foto por color', (await q("select count(distinct i.color)::int n from imagen_producto i join producto p using (id_producto) join categoria c using (id_categoria) where c.nombre = 'Charm Bar'"))[0].n, 7);
+await db.exec('reset role');
+await db.exec(leer('migrations/20261203000012_charm_bar_listo_para_mostrar.sql'));
+igual('correr el script otra vez no duplica dijes, colores ni fotos', (await q("select (select count(*) from producto p join categoria c using (id_categoria) where c.nombre = 'Charms')::int dijes, (select count(*) from variante_producto v join producto p using (id_producto) join categoria c using (id_categoria) where c.nombre = 'Charm Bar')::int variantes, (select count(*) from imagen_producto i join producto p using (id_producto) join categoria c using (id_categoria) where c.nombre in ('Charm Bar','Charms'))::int fotos"))[0], { dijes: 12, variantes: 14, fotos: 19 });
+
 console.log(`\n${ok} bien, ${mal} mal`);
 process.exit(mal ? 1 : 0);

@@ -9,6 +9,7 @@ const Map<String, Color> _coloresPorNombre = {
   'Nude': Color(0xFFE6C3A5),
   'Beige': Color(0xFFD8C09A),
   'Rosado': Color(0xFFE8566C),
+  'Palo rosa': Color(0xFFE7A9A8),
   'Rojo': Color(0xFFD81E45),
   'Negro': Color(0xFF2A1608),
   'Gris': Color(0xFF9C9C9C),
