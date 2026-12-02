@@ -450,7 +450,7 @@ class _Cupula extends StatelessWidget {
               grande ? 44 : 30,
             ),
             decoration: BoxDecoration(
-              color: TinaColores.blanco,
+              color: TinaColores.crema,
               borderRadius: BorderRadius.vertical(
                 top: Radius.elliptical(ancho / 2, grande ? 110 : 56),
               ),

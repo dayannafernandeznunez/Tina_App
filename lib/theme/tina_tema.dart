@@ -20,8 +20,8 @@ class TinaColores {
   static const Color durazno = Color(0xFFFFD2A0);
   static const Color melocoton = Color(0xFFFFE4E1);
 
-  /// Fondo de las pantallas: blanco. La identidad va en los bordes.
-  static const Color crema = Color(0xFFFFFFFF);
+  /// Fondo de las pantallas: rosa empolvado.
+  static const Color crema = Color(0xFFF9EDE7);
   static const Color cremaBarra = Color(0xFFFFFFFF);
   static const Color cremaCampo = Color(0xFFFFFFFF);
   static const Color cremaSuave = Color(0xFFFFF4F2);
