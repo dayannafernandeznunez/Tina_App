@@ -108,11 +108,15 @@ class InicioPage extends StatelessWidget {
           (c, productos.where((p) => p.categoria == c && p.producto.activo)),
     ].where((s) => s.$2.isNotEmpty).toList();
 
-    // Las fotos de la franja: la portada (si hay) y una por producto.
+    // Las fotos de la franja: la portada (si hay) y una por producto. El collar
+    // base y los dijes del Charm Bar no van aquí: se eligen en su armador.
     final fotosFranja = <_FotoFranja>[
       if (fotoPortada != null) _FotoFranja(url: fotoPortada!),
       for (final p in productos)
-        if (p.producto.activo && p.fotos.isNotEmpty)
+        if (p.producto.activo &&
+            p.fotos.isNotEmpty &&
+            p.categoria != CharmBar.categoriaBase &&
+            p.categoria != CharmBar.categoriaCharms)
           _FotoFranja(
             url: p.fotos.first,
             deProducto: true,
