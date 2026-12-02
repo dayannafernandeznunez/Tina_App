@@ -445,14 +445,15 @@ class _Cupula extends StatelessWidget {
             width: double.infinity,
             padding: EdgeInsets.fromLTRB(
               16,
-              grande ? 96 : 60,
+              grande ? 130 : 96,
               16,
               grande ? 44 : 30,
             ),
             decoration: BoxDecoration(
               color: TinaColores.crema,
               borderRadius: BorderRadius.vertical(
-                top: Radius.elliptical(ancho / 2, grande ? 110 : 56),
+                // Cuanto más alto el radio, más ancho el arco de color.
+                top: Radius.elliptical(ancho / 2, grande ? 210 : 110),
               ),
             ),
             child: Column(
