@@ -18,11 +18,11 @@ class TinaColores {
   /// Texto secundario: gris rosado (antes era café).
   static const Color marron = Color(0xFF94707B);
   static const Color durazno = Color(0xFFFFD2A0);
-  static const Color melocoton = Color(0xFFFFE4E1);
+  static const Color melocoton = Color(0xFFFFDAD2);
 
   /// Fondo de las pantallas: rosa empolvado.
   static const Color crema = Color(0xFFF9EDE7);
-  static const Color cremaBarra = Color(0xFFFFFFFF);
+  static const Color cremaBarra = Color(0xFFF9EDE7);
   static const Color cremaCampo = Color(0xFFFFFFFF);
   static const Color cremaSuave = Color(0xFFFFF4F2);
   static const Color cremaHover = Color(0xFFFFEAE6);
