@@ -271,26 +271,6 @@ void main() {
       expect(_llave('producto-3'), findsOneWidget);
     });
 
-    testWidgets('no ofrece el collar base ni los dijes sueltos', (
-      tester,
-    ) async {
-      // Con el Charm Bar abierto (collar y dijes visibles).
-      await _abrir(tester);
-      await _tocar(tester, _llave('nav-buscar'));
-
-      await tester.enterText(
-        find.descendant(
-          of: _llave('buscar-campo'),
-          matching: find.byType(TextFormField),
-        ),
-        'charm',
-      );
-      await tester.pumpAndSettle();
-
-      expect(_llave('producto-5'), findsNothing, reason: 'el collar base');
-      expect(_llave('producto-6'), findsNothing, reason: 'un dije');
-    });
-
     testWidgets('no encuentra productos ocultos', (tester) async {
       await _abrir(tester, catalogo: _Catalogo(baseActivo: false));
       await _tocar(tester, _llave('nav-buscar'));
@@ -317,16 +297,6 @@ void main() {
       expect(_llave('chip-Charms'), findsNothing);
       expect(_llave('mosaico-Charms'), findsNothing);
       expect(_llave('chip-Aretes'), findsOneWidget);
-    });
-
-    testWidgets('los dijes visibles no son una categoría de la tienda', (
-      tester,
-    ) async {
-      // Los dijes se eligen dentro del armador del Charm Bar.
-      await _abrir(tester, catalogo: _Catalogo(charmsVisibles: true));
-
-      expect(_llave('chip-Charms'), findsNothing);
-      expect(_llave('chip-Charm Bar'), findsOneWidget);
     });
 
     testWidgets('el Charm Bar siempre se ofrece: abre el armador', (

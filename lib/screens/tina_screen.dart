@@ -272,15 +272,10 @@ class _TinaScreenState extends State<TinaScreen> {
   /// Las categorías que la tienda muestra: las que tienen algún producto
   /// visible y el Charm Bar (que abre el armador de collares). Una categoría
   /// vacía no se ofrece a las clientas.
-  /// Los dijes ("Charms") se eligen dentro del armador del Charm Bar, no se
-  /// compran sueltos: su categoría no sale en los círculos ni en el menú.
   List<Categoria> get _categoriasVisibles => [
     for (final c in _categorias)
-      if (c.nombre != CharmBar.categoriaCharms &&
-          (c.nombre == CharmBar.categoriaBase ||
-              _productos.any(
-                (p) => p.idCategoria == c.idCategoria && p.activo,
-              )))
+      if (c.nombre == CharmBar.categoriaBase ||
+          _productos.any((p) => p.idCategoria == c.idCategoria && p.activo))
         c,
   ];
 
@@ -2394,13 +2389,7 @@ class _TinaScreenState extends State<TinaScreen> {
       Ruta.buscar => BuscarPage(
         enlaces: _enlaces,
         consulta: _consulta,
-        // El buscador no ofrece el collar base ni los dijes sueltos.
-        resultados: buscarProductos([
-          for (final v in _vistas())
-            if (v.categoria != CharmBar.categoriaBase &&
-                v.categoria != CharmBar.categoriaCharms)
-              v,
-        ], _consulta),
+        resultados: buscarProductos(_vistas(), _consulta),
         sugerencias: [
           for (final c in _nombresCategorias)
             if (c != CharmBar.categoriaBase) c,
