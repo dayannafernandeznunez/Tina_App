@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/tina_tema.dart';
 import 'tina_hover.dart';
-import 'tina_imagen_red.dart';
+import 'tina_imagen_completa.dart';
 import 'tina_marco.dart';
 import 'tina_selector_cantidad.dart';
 
@@ -55,7 +55,7 @@ class TinaItemCarrito extends StatelessWidget {
               grosor: TinaDegradado.bordeFino,
               relleno: TinaColores.cremaSuave,
               child: foto != null
-                  ? TinaImagenRed(url: foto!, radio: 0)
+                  ? TinaImagenCompleta(url: foto!, radio: 0)
                   : Center(
                       child: Container(
                         width: 26,

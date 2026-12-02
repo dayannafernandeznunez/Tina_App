@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/tina_tema.dart';
 import 'tina_hover.dart';
-import 'tina_imagen_red.dart';
+import 'tina_imagen_completa.dart';
 import 'tina_marco.dart';
 
 /// Tarjeta de un producto en las listas: la foto manda. Debajo van el nombre,
@@ -68,7 +68,7 @@ class TinaTarjetaProducto extends StatelessWidget {
                     fit: StackFit.expand,
                     children: [
                       if (foto != null)
-                        TinaImagenRed(url: foto!, radio: 0)
+                        TinaImagenCompleta(url: foto!, radio: 0)
                       else
                         const TinaFotoVacia(),
                       if (fotoAlterna != null)
@@ -76,7 +76,10 @@ class TinaTarjetaProducto extends StatelessWidget {
                           key: const ValueKey('foto-alterna'),
                           opacity: encima ? 1 : 0,
                           duration: const Duration(milliseconds: 220),
-                          child: TinaImagenRed(url: fotoAlterna!, radio: 0),
+                          child: TinaImagenCompleta(
+                            url: fotoAlterna!,
+                            radio: 0,
+                          ),
                         ),
                       if (agotado)
                         ColoredBox(

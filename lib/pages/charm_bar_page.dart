@@ -252,7 +252,7 @@ class _Vista extends StatelessWidget {
           child: TinaMarco(
             radio: 30,
             child: fotos.isNotEmpty
-                ? TinaImagenRed(url: fotos.first, radio: 0)
+                ? TinaImagenCompleta(url: fotos.first, radio: 0)
                 : const TinaFotoVacia(texto: 'Foto del collar'),
           ),
         ),

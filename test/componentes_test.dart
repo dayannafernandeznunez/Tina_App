@@ -289,7 +289,7 @@ void main() {
         _envolver(linea(foto: 'https://fotos.test/a.jpg')),
       );
 
-      expect(find.byType(TinaImagenRed), findsOneWidget);
+      expect(find.byType(TinaImagenCompleta), findsOneWidget);
       expect(find.text('Aretes de porcelanicrón'), findsOneWidget);
     });
 
@@ -298,7 +298,7 @@ void main() {
     ) async {
       await tester.pumpWidget(_envolver(linea()));
 
-      expect(find.byType(TinaImagenRed), findsNothing);
+      expect(find.byType(TinaImagenCompleta), findsNothing);
       expect(find.text('Nude'), findsOneWidget);
     });
   });

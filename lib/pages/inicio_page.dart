@@ -115,6 +115,7 @@ class InicioPage extends StatelessWidget {
         if (p.producto.activo && p.fotos.isNotEmpty)
           _FotoFranja(
             url: p.fotos.first,
+            deProducto: true,
             etiqueta: p.categoria,
             onTap: () => onProducto(p.producto.idProducto),
           ),
@@ -237,9 +238,17 @@ class InicioPage extends StatelessWidget {
 
 /// Una foto de la franja de la portada.
 class _FotoFranja {
-  const _FotoFranja({required this.url, this.etiqueta, this.onTap});
+  const _FotoFranja({
+    required this.url,
+    this.etiqueta,
+    this.onTap,
+    this.deProducto = false,
+  });
 
   final String url;
+
+  /// Las fotos de productos se ven completas; la portada llena su marco.
+  final bool deProducto;
   final String? etiqueta;
   final VoidCallback? onTap;
 }
@@ -375,7 +384,10 @@ class _ItemFranja extends StatelessWidget {
           : Stack(
               fit: StackFit.expand,
               children: [
-                TinaImagenRed(url: f.url, radio: 0),
+                if (f.deProducto)
+                  TinaImagenCompleta(url: f.url, radio: 0)
+                else
+                  TinaImagenRed(url: f.url, radio: 0),
                 if (f.etiqueta != null)
                   Positioned(
                     left: 10,

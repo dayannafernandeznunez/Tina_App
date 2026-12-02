@@ -409,7 +409,7 @@ class _Miniatura extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(13),
-          child: TinaImagenRed(url: url, radio: 13),
+          child: TinaImagenCompleta(url: url, radio: 13),
         ),
       ),
     );

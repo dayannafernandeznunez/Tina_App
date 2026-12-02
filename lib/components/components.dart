@@ -17,6 +17,7 @@ export 'tina_fondo_marca.dart';
 export 'tina_foto_producto.dart';
 export 'tina_grilla_productos.dart';
 export 'tina_hero.dart';
+export 'tina_imagen_completa.dart';
 export 'tina_imagen_red.dart';
 export 'tina_hover.dart';
 export 'tina_intro.dart';

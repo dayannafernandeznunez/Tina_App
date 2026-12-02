@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/tina_tema.dart';
 import 'tina_hover.dart';
 import 'estrella_tina.dart';
-import 'tina_imagen_red.dart';
+import 'tina_imagen_completa.dart';
 import 'tina_marco.dart';
 
 /// Galería de fotos de un producto con flechas y puntos, dentro del borde de
@@ -44,7 +44,7 @@ class TinaFotoProducto extends StatelessWidget {
               children: [
                 if (fotos.isNotEmpty)
                   Positioned.fill(
-                    child: TinaImagenRed(
+                    child: TinaImagenCompleta(
                       key: ValueKey('foto-$actual'),
                       url: fotos[actual % fotos.length],
                       radio: 0,
