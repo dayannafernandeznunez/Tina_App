@@ -460,8 +460,7 @@ class _Cupula extends StatelessWidget {
           key: const ValueKey('cupula-categorias'),
           width: double.infinity,
           decoration: const BoxDecoration(gradient: TinaDegradado.horizontal),
-          // El degradado asoma en las esquinas de arriba y en una banda al pie.
-          padding: EdgeInsets.only(bottom: grande ? 36 : 26),
+          // El degradado asoma solo en las esquinas de arriba.
           child: Container(
             width: double.infinity,
             padding: EdgeInsets.fromLTRB(
