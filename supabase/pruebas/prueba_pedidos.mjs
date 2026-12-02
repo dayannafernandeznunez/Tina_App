@@ -36,6 +36,7 @@ for (const f of [
   'migrations/20261124000008_charm_bar_y_colecciones.sql',
   'migrations/20261201000009_categorias_llaveros_y_totes.sql',
   'migrations/20261202000010_productos_corazones_orquideas_y_flores.sql',
+  'migrations/20261203000011_collares_corazon_cangrejo_tubular_y_estrella.sql',
 ]) {
   try {
     await db.exec(leer(f));
@@ -51,7 +52,7 @@ await db.exec(`
   grant all on all sequences in schema public to anon, authenticated;
   grant select on auth.users to authenticated;
 `);
-console.log('Los 11 scripts corren sin errores.\n');
+console.log('Los 12 scripts corren sin errores.\n');
 
 let ok = 0, mal = 0;
 const igual = (nombre, real, esperado) => {
@@ -384,6 +385,40 @@ igual('la foto de la modelo es la portada del inicio', (await q("select url from
 await db.exec('reset role');
 await db.exec(leer('migrations/20261202000010_productos_corazones_orquideas_y_flores.sql'));
 igual('correr el script otra vez no repite productos, colores ni fotos', (await q("select (select count(*) from producto where nombre in ('Collar Corazones','Aretes Orquídea','Collar Flor de Mostacilla'))::int p, (select count(*) from variante_producto v join producto p using (id_producto) where p.nombre in ('Collar Corazones','Aretes Orquídea','Collar Flor de Mostacilla'))::int v, (select count(*) from imagen_producto i join producto p using (id_producto) where p.nombre in ('Collar Corazones','Aretes Orquídea','Collar Flor de Mostacilla'))::int i"))[0], { p: 3, v: 9, i: 13 });
+
+// ---- Collares nuevos: corazón, cangrejo, tubular y estrella de mar (script 13).
+console.log('\n--- Collares de corazón, cangrejo, tubular y estrella de mar');
+const NUEVOS = "('Collar Corazón de Mostacilla','Collar Cangrejo de Mostacilla','Collar Tubular de Mostacilla','Collar Estrella de Mar')";
+await como(null);
+await db.exec('set role anon');
+igual('una visitante ve los cuatro collares, todos a $30.000 en Collares', await q(`select p.nombre, p.precio::int pr, c.nombre cat from producto p join categoria c using (id_categoria) where p.nombre in ${NUEVOS} order by p.nombre`), [
+  { nombre: 'Collar Cangrejo de Mostacilla', pr: 30000, cat: 'Collares' },
+  { nombre: 'Collar Corazón de Mostacilla', pr: 30000, cat: 'Collares' },
+  { nombre: 'Collar Estrella de Mar', pr: 30000, cat: 'Collares' },
+  { nombre: 'Collar Tubular de Mostacilla', pr: 30000, cat: 'Collares' },
+]);
+igual('cada collar es uno solo con sus colores', await q(`select p.nombre, count(*)::int n from variante_producto v join producto p using (id_producto) where p.nombre in ${NUEVOS} group by p.nombre order by p.nombre`), [
+  { nombre: 'Collar Cangrejo de Mostacilla', n: 1 },
+  { nombre: 'Collar Corazón de Mostacilla', n: 3 },
+  { nombre: 'Collar Estrella de Mar', n: 3 },
+  { nombre: 'Collar Tubular de Mostacilla', n: 2 },
+]);
+igual('los colores del corazón y de la estrella', await q(`select p.nombre, string_agg(v.color, ',' order by v.id_variante) cs from variante_producto v join producto p using (id_producto) where p.nombre in ('Collar Corazón de Mostacilla','Collar Estrella de Mar') group by p.nombre order by p.nombre`), [
+  { nombre: 'Collar Corazón de Mostacilla', cs: 'Rojo,Rosado,Negro' },
+  { nombre: 'Collar Estrella de Mar', cs: 'Azul,Naranja,Turquesa' },
+]);
+igual('cada producto tiene sus 2 fotos', await q(`select p.nombre, count(*)::int n from imagen_producto i join producto p using (id_producto) where p.nombre in ${NUEVOS} group by p.nombre order by p.nombre`), [
+  { nombre: 'Collar Cangrejo de Mostacilla', n: 2 },
+  { nombre: 'Collar Corazón de Mostacilla', n: 2 },
+  { nombre: 'Collar Estrella de Mar', n: 2 },
+  { nombre: 'Collar Tubular de Mostacilla', n: 2 },
+]);
+igual('cada foto es general o de un color que el producto sí tiene', (await q(`select count(*)::int n from imagen_producto i join producto p using (id_producto) where p.nombre in ${NUEVOS} and i.color is not null and not exists (select 1 from variante_producto v where v.id_producto = i.id_producto and v.color = i.color)`))[0].n, 0);
+igual('la primera foto del corazón es la general (los tres colores juntos)', (await q("select i.url, i.color from imagen_producto i join producto p using (id_producto) where p.nombre = 'Collar Corazón de Mostacilla' order by i.orden limit 1"))[0], { url: '/fotos/collar-corazon-grupo.jpg', color: null });
+igual('los cuatro están visibles y con stock', (await q(`select count(*)::int n from producto p where p.nombre in ${NUEVOS} and p.activo and exists (select 1 from variante_producto v where v.id_producto = p.id_producto and v.stock > 0)`))[0].n, 4);
+await db.exec('reset role');
+await db.exec(leer('migrations/20261203000011_collares_corazon_cangrejo_tubular_y_estrella.sql'));
+igual('correr el script otra vez no repite nada', (await q(`select (select count(*) from producto where nombre in ${NUEVOS})::int p, (select count(*) from variante_producto v join producto p using (id_producto) where p.nombre in ${NUEVOS})::int v, (select count(*) from imagen_producto i join producto p using (id_producto) where p.nombre in ${NUEVOS})::int i`))[0], { p: 4, v: 9, i: 8 });
 
 console.log(`\n${ok} bien, ${mal} mal`);
 process.exit(mal ? 1 : 0);

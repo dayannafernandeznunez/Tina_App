@@ -1,3 +1,4 @@
+import 'dart:ui' show Color;
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -299,6 +300,23 @@ void main() {
     test('reconoce el color sin importar mayúsculas ni tildes', () {
       expect(colorDeProducto('cafe'), colorDeProducto('Café'));
       expect(colorDeProducto('  NARANJA '), colorDeProducto('Naranja'));
+    });
+
+    test('los colores de los collares nuevos tienen su muestra', () {
+      const gris = Color(0xFFCCCCCC);
+      for (final c in [
+        'Rojo',
+        'Rosado',
+        'Negro',
+        'Azul',
+        'Naranja',
+        'Turquesa',
+        'Multicolor',
+        'Dorado',
+        'Vinotinto',
+      ]) {
+        expect(colorDeProducto(c), isNot(gris), reason: c);
+      }
     });
 
     test('un color desconocido sale gris', () {

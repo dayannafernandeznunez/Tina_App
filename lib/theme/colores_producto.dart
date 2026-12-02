@@ -26,6 +26,8 @@ const Map<String, Color> _coloresPorNombre = {
   'Vinotinto': Color(0xFF7A1F3D),
   'Dorado': Color(0xFFC9A24B),
   'Plateado': Color(0xFFC4C7CC),
+  // Para los collares de muchos colores: la muestra va en azul vivo.
+  'Multicolor': Color(0xFF8E9BE8),
 };
 
 /// Compara sin importar mayúsculas ni tildes, para que "cafe" y "Café" sean

@@ -19,6 +19,7 @@ de tu proyecto en Supabase.
 | 10 | `migrations/20261124000008_charm_bar_y_colecciones.sql` | Charm Bar (categorías Charm Bar y Charms con un collar base y 8 charms de ejemplo, ocultos y sin stock), colecciones, suscripción por correo y lugares para las fotos del Charm Bar. |
 | 11 | `migrations/20261201000009_categorias_llaveros_y_totes.sql` | Dos categorías nuevas para la portada: **Llaveros** y **Totes**. Quedan vacías; la tienda las muestra cuando tengan un producto visible. |
 | 12 | `migrations/20261202000010_productos_corazones_orquideas_y_flores.sql` | Tres productos con sus colores y fotos: **Collar Corazones** (Blanco, Rojo), **Aretes Orquídea** (Blanco, Fucsia, Lila) y **Collar Flor de Mostacilla** (Rojo, Dorado, Vinotinto, Negro), más la foto de la modelo como portada del inicio. **Antes de ejecutarlo, cambia el stock** (`v_stock`, al principio del script). |
+| 13 | `migrations/20261203000011_collares_corazon_cangrejo_tubular_y_estrella.sql` | Cuatro collares con sus colores y fotos: **Corazón de Mostacilla** (Rojo, Rosado, Negro), **Cangrejo de Mostacilla** (Rojo), **Tubular de Mostacilla** (Multicolor, Rosado) y **Estrella de Mar** (Azul, Naranja, Turquesa), todos a $30.000. **Antes de ejecutarlo, revisa precio y stock.** |
 
 Los scripts nuevos se agregan al final: si ya ejecutaste los anteriores, solo
 ejecuta los que falten, en orden. La prueba de que funcionan está en
